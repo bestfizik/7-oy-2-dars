@@ -2,24 +2,24 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
 import { AuthModule } from './auth/auth.module';
-import { Auth } from './auth/auth.model';
+import { ProductsModule } from './product/product.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({envFilePath: ".env", isGlobal: true}),
+    ConfigModule.forRoot({ isGlobal: true }),
     SequelizeModule.forRoot({
       dialect: 'postgres',
-      username: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      database: 'dars2',
-      password: 'bestfizik05',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT) || 5432,
+      username: process.env.DB_USER,
+      password: process.env.DB_PASS,
+      database: process.env.DB_NAME,
       autoLoadModels: true,
       synchronize: true,
+      // models: [], // autoLoadModels=true bo'lsa model ro'yxatini yozish shart emas
     }),
-    AuthModule
+    AuthModule,
+    ProductsModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
